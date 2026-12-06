@@ -1,6 +1,6 @@
 /* BuyKart is fully offline: files are served from cache.
    Change CACHE_NAME to any new text whenever you change any file below. */
-const CACHE_NAME = "buykart-2026-12-07f";
+const CACHE_NAME = "buykart-2026-12-07g";
 
 const urls = [
   "./",

@@ -101,9 +101,7 @@ function applyTheme(dark){
 function loadTheme(){
   let saved = null;
   try{ saved = localStorage.getItem("theme"); }catch(e){}
-  const dark = saved
-    ? saved === "dark"
-    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = saved ? saved === "dark" : true;   // dark by default
   applyTheme(dark);
 }
 
