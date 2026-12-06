@@ -114,7 +114,7 @@ themeToggle.addEventListener("click", () => {
 // =================================
 // SETTINGS: ITEM TEXT SIZE
 // =================================
-const FONT_MIN = 12, FONT_MAX = 26, FONT_DEFAULT = 18;
+const FONT_MIN = 12, FONT_MAX = 26, FONT_DEFAULT = 19;
 
 function loadFontSize(){
   try{

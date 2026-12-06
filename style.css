@@ -169,7 +169,7 @@ li{
   display:block;width:100%;padding:12px 14px;border:none;background:transparent;
   color:#b45309;font-weight:600;font-size:16px;font-family:inherit;text-align:left;cursor:pointer;
 }
-html.dark .suggestions button{color:#fbbf24}
+html.dark .suggestions button{color:#fde68a;font-weight:400}
 .suggestions button + button{border-top:1px solid var(--border)}
 .suggestions button:active{background:var(--primary-soft)}
 
