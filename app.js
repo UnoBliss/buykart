@@ -96,8 +96,6 @@ function newId(){
 function applyTheme(dark){
   document.documentElement.classList.toggle("dark", dark);
   themeToggle.textContent = dark ? "☀️" : "🌙";
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.content = dark ? "#0f172a" : "#2563EB";
 }
 
 function loadTheme(){
@@ -118,7 +116,7 @@ themeToggle.addEventListener("click", () => {
 // =================================
 // SETTINGS: ITEM TEXT SIZE
 // =================================
-const FONT_MIN = 12, FONT_MAX = 26, FONT_DEFAULT = 19;
+const FONT_MIN = 12, FONT_MAX = 26, FONT_DEFAULT = 18;
 
 function loadFontSize(){
   try{

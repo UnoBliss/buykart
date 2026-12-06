@@ -1,6 +1,6 @@
 /* BuyKart is fully offline: files are served from cache.
    Change CACHE_NAME to any new text whenever you change any file below. */
-const CACHE_NAME = "buykart-2026-12-07d";
+const CACHE_NAME = "buykart-2026-12-07f";
 
 const urls = [
   "./",
@@ -17,7 +17,7 @@ self.addEventListener("install", event => {
   // Cache each file separately so one missing file cannot block the whole update
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      Promise.allSettled(urls.map(u => cache.add(u)))
+      Promise.allSettled(urls.map(u => cache.add(new Request(u, { cache: "reload" }))))
     )
   );
   self.skipWaiting();
