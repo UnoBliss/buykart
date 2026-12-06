@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BuyKart</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2563EB">
+<script>
+/* Apply saved theme before first paint (prevents white flash) */
+try{
+  var t=localStorage.getItem("theme");
+  if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){
+    document.documentElement.classList.add("dark");
+  }
+}catch(e){}
+</script>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="header-logo">🛒</div>
+      <div class="header-title"><span class="buy">Buy</span><span class="kart">Kart</span></div>
+    </div>
+    <div class="header-actions">
+      <button id="settingsBtn" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+        </svg>
+      </button>
+      <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="top-row">
+      <div class="select-wrap" id="listPicker">
+        <button type="button" id="listBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose list">
+          <span id="listBtnText"></span>
+          <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div id="listMenu" class="list-menu" role="listbox" hidden></div>
+      </div>
+      <input id="itemInput" placeholder="Add item..." aria-label="Item name" autocomplete="off">
+      <button id="addBtn" aria-label="Add item">+</button>
+      <div id="suggestions" class="suggestions" hidden></div>
+    </div>
+
+    <div class="stats-row">
+      <span id="remainingCount">0</span> Pending •
+      <span id="completedCount">0</span> Done •
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar"><div id="progressFill"></div></div>
+
+    <div class="section-title active-head">
+      <span>Active Items</span>
+      <div class="head-actions">
+        <button type="button" id="clearBtn" class="clear-open">Clear</button>
+        <button type="button" id="savedBtn" class="saved-open">Saved items</button>
+      </div>
+    </div>
+    <ul id="shoppingList"></ul>
+
+    <div class="section-title collapsible" id="completedHeader" role="button" tabindex="0" aria-label="Show or hide completed items">
+      <span>Completed</span>
+      <span id="completedToggle">▼</span>
+    </div>
+    <ul id="completedList"></ul>
+
+  </div>
+</div>
+
+<dialog id="listDialog">
+  <form method="dialog" id="listForm">
+    <h2>New list</h2>
+    <input id="listNameInput" placeholder="e.g. Pharmacy" maxlength="30" autocomplete="off" aria-label="List name">
+    <p id="listError" class="dialog-error" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="cancelListBtn" class="btn-ghost">Cancel</button>
+      <button type="submit" class="btn-primary">Create</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="clearDialog">
+  <form method="dialog">
+    <h2>Clear this list?</h2>
+    <p class="dialog-text" id="clearText"></p>
+    <div class="dialog-actions">
+      <button type="button" id="clearCancel" class="btn-ghost">Cancel</button>
+      <button type="button" id="clearConfirm" class="btn-danger">Clear list</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog">
+  <form method="dialog">
+    <h2 id="confirmTitle"></h2>
+    <p class="dialog-text" id="confirmText"></p>
+    <div class="dialog-actions">
+      <button type="button" id="confirmCancel" class="btn-ghost">Cancel</button>
+      <button type="button" id="confirmOk" class="btn-danger"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="savedDialog">
+  <form method="dialog">
+    <h2>Saved items</h2>
+    <p class="saved-sub" id="savedSub"></p>
+    <div class="saved-add">
+      <input id="savedInput" placeholder="New saved item..." aria-label="New saved item" autocomplete="off">
+      <button type="button" id="savedAddBtn" aria-label="Save item">+</button>
+    </div>
+    <ul id="savedList" class="saved-list"></ul>
+    <div class="dialog-actions">
+      <button type="submit" class="btn-primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settingsDialog">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <div class="setting-row">
+      <span class="setting-label">Item text size</span>
+      <div class="stepper">
+        <button type="button" id="fontMinus" aria-label="Decrease item text size">−</button>
+        <span id="fontValue" aria-live="polite">18</span>
+        <button type="button" id="fontPlus" aria-label="Increase item text size">+</button>
+      </div>
+    </div>
+    <div class="backup">
+      <div class="setting-label">Backup</div>
+      <div class="backup-btns">
+        <button type="button" id="exportBtn" class="btn-soft">Export backup</button>
+        <button type="button" id="importBtn" class="btn-soft">Import backup</button>
+        <button type="button" id="exportSavedBtn" class="btn-soft">Export saved items file</button>
+      </div>
+      <p id="backupMsg" class="backup-msg" aria-live="polite"></p>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" id="resetAppBtn" class="btn-reset">Reset app</button>
+      <button type="submit" class="btn-primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
